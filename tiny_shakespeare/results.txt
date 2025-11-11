@@ -1,4 +1,4 @@
-Tiny shakespeare:
+# Original Model
 10.788929 M parameters
 step 0: train loss 4.2221, val loss 4.2305
 step 500: train loss 1.7299, val loss 1.8892
@@ -11,3 +11,19 @@ step 3500: train loss 0.7356, val loss 1.8468
 step 4000: train loss 0.6177, val loss 1.9999
 step 4500: train loss 0.5164, val loss 2.1881
 step 4999: train loss 0.4261, val loss 2.3709
+
+Total training time: 21.81 minutes
+
+# Original Model using Tiktoken
+49.386577 M parameters
+step 500: train loss 4.0042, val loss 4.8424
+step 1000: train loss 3.2317, val loss 4.8679
+step 1500: train loss 2.4111, val loss 5.2861
+step 2000: train loss 1.5804, val loss 5.9618
+step 2500: train loss 0.8683, val loss 6.6853
+step 3000: train loss 0.4758, val loss 7.4194
+step 3500: train loss 0.3163, val loss 7.9564
+step 4000: train loss 0.2411, val loss 8.3792
+step 4500: train loss 0.2107, val loss 8.5633
+step 4999: train loss 0.1916, val loss 8.8997
+Total training time: 12.46 minutes

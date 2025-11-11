@@ -1,6 +1,9 @@
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
+import tiktoken # Use OpenAI's tiktoken library for tokenization
+import time
+from tqdm import tqdm
 
 # Global hyperparameters
 # Note: A "sequence" refers to a single chunk of tokens that is used in a single forward/backward pass
@@ -21,11 +24,11 @@ device = 'cuda' if torch.cuda.is_available() else 'cpu'
 torch.manual_seed(1337)
 
 # Load the input text file 
-with open('input.txt', 'r', encoding='utf-8') as f:
+with open('tiny_shakespeare/input.txt', 'r', encoding='utf-8') as f:
     text = f.read()
 
-# -------------------------------------------------------------------------------------------------------------------------------------------------
-# here are all the unique characters that occur in this text
+# ====== Custom tokenizer based on character-level encoding ======
+# Here are all the unique characters that occur in this text
 chars = sorted(list(set(text)))
 vocab_size = len(chars)
 
@@ -35,6 +38,12 @@ integerToString = { i:ch for i,ch in enumerate(chars) }
 
 encode = lambda s: [stringToInteger[c] for c in s]
 decode = lambda l: ''.join([integerToString[i] for i in l])
+# ================================================================
+
+# =============== Tokenizer using tiktoken library ===============
+# tiktoken_enc = tiktoken.encoding_for_model('gpt-2')
+# vocab_size = tiktoken_enc.n_vocab
+# ================================================================
 
 # Train/val split (90/10)
 data = torch.tensor(encode(text), dtype=torch.long)
@@ -230,7 +239,8 @@ if __name__ == '__main__':
     # create a PyTorch optimizer
     optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
 
-    for iter in range(max_iters):
+    start_time = time.time()
+    for iter in tqdm(range(max_iters)):
         # Every eval_interval, evaluate the loss on train and val sets & at the last iteration
         if iter % eval_interval == 0 or iter == max_iters - 1:
             losses = estimate_loss()
@@ -244,6 +254,9 @@ if __name__ == '__main__':
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         optimizer.step()
+
+    total_time = time.time() - start_time
+    print(f"Total training time: {total_time/60:.2f} minutes")
 
     # Generate from the model:
     # Start with a context of a single zero token
