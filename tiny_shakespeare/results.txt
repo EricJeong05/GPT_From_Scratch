@@ -1,0 +1,13 @@
+Tiny shakespeare:
+10.788929 M parameters
+step 0: train loss 4.2221, val loss 4.2305
+step 500: train loss 1.7299, val loss 1.8892
+step 1000: train loss 1.3310, val loss 1.5677
+step 1500: train loss 1.1947, val loss 1.5199
+step 2000: train loss 1.0853, val loss 1.5502
+step 2500: train loss 0.9743, val loss 1.6134
+step 3000: train loss 0.8650, val loss 1.7088
+step 3500: train loss 0.7356, val loss 1.8468
+step 4000: train loss 0.6177, val loss 1.9999
+step 4500: train loss 0.5164, val loss 2.1881
+step 4999: train loss 0.4261, val loss 2.3709
